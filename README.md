@@ -13,6 +13,16 @@
 > carries the main check. This fork ends when a whisper-rs-sys release bundles
 > #4055 or an equivalent. The live whisper-rs repository is on
 > [Codeberg](https://codeberg.org/tazz4843/whisper-rs).
+>
+> **A second carry, upstream's own:** ggml
+> [`54610de`](https://github.com/ggml-org/ggml/commit/54610de98b1d63e2ae0b7e58535cf17c5c07b2c6)
+> ("ggml : handle graph buffer reservation failure", llama.cpp#26070), applied
+> unchanged to `sys/whisper.cpp/ggml/src/ggml-backend.cpp`. When a state's
+> compute buffer can't be allocated (a GPU with no room for it), the
+> scheduler now returns the failure, and whisper.cpp reports an error, where
+> before it ignored it and read the buffer it never got (a segfault at 0 in
+> `ggml_gallocr_alloc_graph`). It ends with the same release: one that
+> bundles a ggml with `54610de`.
 
 Rust bindings to [whisper.cpp](https://github.com/ggerganov/whisper.cpp/)
 
